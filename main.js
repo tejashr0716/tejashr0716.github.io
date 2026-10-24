@@ -1,6 +1,6 @@
 /**
- * Studio Meridian Architectural Theme Controller
- * Portfolio of Tejas H R — Distributed Systems & Custom Software Engineering
+ * Studio Meridian Architecture Portfolio Controller
+ * Tejas H R — Distributed Systems & Backend Software Engineer
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,25 +13,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /**
  * Floating Navigation Intersection Observer
- * Updates active capsule item as the user scrolls through architectural sections
+ * Updates active pill as the user navigates through sections
  */
 function initNavigationObserver() {
-  const sections = document.querySelectorAll('body#top, section[id], footer[id]');
+  const sections = [
+    document.getElementById('top'),
+    document.getElementById('selected-work'),
+    document.getElementById('philosophy'),
+    document.getElementById('foundations'),
+    document.getElementById('contact')
+  ].filter(Boolean);
+
   const navLinks = document.querySelectorAll('.floating-nav .nav-item');
-
-  if (!navLinks.length) return;
-
-  const sectionMap = {
-    'top': document.getElementById('top'),
-    'selected-work': document.getElementById('selected-work'),
-    'philosophy': document.getElementById('philosophy'),
-    'foundations': document.getElementById('foundations'),
-    'contact': document.getElementById('contact'),
-  };
+  if (!navLinks.length || !sections.length) return;
 
   const observerOptions = {
     root: null,
-    rootMargin: '-20% 0px -60% 0px',
+    rootMargin: '-25% 0px -55% 0px',
     threshold: 0
   };
 
@@ -54,56 +52,103 @@ function initNavigationObserver() {
     });
   }, observerOptions);
 
-  Object.values(sectionMap).forEach((sec) => {
-    if (sec) observer.observe(sec);
-  });
+  sections.forEach((sec) => observer.observe(sec));
 }
 
 /**
- * Filter project items by domain category
+ * Accessible Project Category Filter Tabs
+ * Supports click and full keyboard arrow navigation
  */
 function initProjectFilters() {
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  const filterTabs = Array.from(document.querySelectorAll('.filter-bar button[role="tab"]'));
+  const allCards = Array.from(document.querySelectorAll('.flagship-card, .project-grid-card'));
+  const emptyState = document.getElementById('filter-empty-state');
+  const resetBtn = document.getElementById('reset-filter-btn');
 
-  if (!filterButtons.length || !projectCards.length) return;
+  if (!filterTabs.length || !allCards.length) return;
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter') || 'all';
+  function applyFilter(selectedCategory, activeTab) {
+    // Update tabs accessible state
+    filterTabs.forEach((tab) => {
+      const isSelected = tab === activeTab;
+      tab.classList.toggle('active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
 
-      // Update button active state
-      filterButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+    let visibleCount = 0;
 
-      // Filter project cards
-      projectCards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          card.classList.remove('is-hidden');
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
+    allCards.forEach((card) => {
+      const cardCategory = card.getAttribute('data-category');
+      const matches = selectedCategory === 'all' || cardCategory === selectedCategory;
+      if (matches) {
+        card.classList.remove('is-hidden');
+        visibleCount++;
+      } else {
+        card.classList.add('is-hidden');
+      }
+    });
+
+    // Toggle empty state if no projects match
+    if (emptyState) {
+      emptyState.classList.toggle('show', visibleCount === 0);
+    }
+  }
+
+  filterTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter') || 'all';
+      applyFilter(filter, tab);
+    });
+
+    // Keyboard navigation (Left / Right / Home / End)
+    tab.addEventListener('keydown', (e) => {
+      let nextIndex = null;
+      if (e.key === 'ArrowRight') {
+        nextIndex = (index + 1) % filterTabs.length;
+      } else if (e.key === 'ArrowLeft') {
+        nextIndex = (index - 1 + filterTabs.length) % filterTabs.length;
+      } else if (e.key === 'Home') {
+        nextIndex = 0;
+      } else if (e.key === 'End') {
+        nextIndex = filterTabs.length - 1;
+      }
+
+      if (nextIndex !== null) {
+        e.preventDefault();
+        const nextTab = filterTabs[nextIndex];
+        nextTab.focus();
+        applyFilter(nextTab.getAttribute('data-filter') || 'all', nextTab);
+      }
     });
   });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      const allTab = filterTabs.find((t) => t.getAttribute('data-filter') === 'all') || filterTabs[0];
+      if (allTab) {
+        allTab.focus();
+        applyFilter('all', allTab);
+      }
+    });
+  }
 }
 
 /**
- * Clipboard Copy Handler for Contact Methods & Toast Notification
+ * Accessible Clipboard Copy Handler
  */
 function initClipboardHandlers() {
   const copyBtn = document.getElementById('copy-email-btn');
   const toast = document.getElementById('toast-notification');
   const email = 'tejashrise2026@gmail.com';
-  let toastTimeout = null;
+  let toastTimer = null;
 
-  function showToast(message) {
+  function triggerToast(text) {
     if (!toast) return;
-    toast.textContent = message;
+    toast.textContent = text;
     toast.classList.add('show');
-    if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
       toast.classList.remove('show');
     }, 3200);
   }
@@ -114,65 +159,66 @@ function initClipboardHandlers() {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(email);
         } else {
-          const textarea = document.createElement('textarea');
-          textarea.value = email;
-          textarea.style.position = 'fixed';
-          textarea.style.opacity = '0';
-          document.body.appendChild(textarea);
-          textarea.select();
+          const tempArea = document.createElement('textarea');
+          tempArea.value = email;
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
           document.execCommand('copy');
-          document.body.removeChild(textarea);
+          document.body.removeChild(tempArea);
         }
-        showToast(`Copied to clipboard · ${email}`);
+        triggerToast(`Copied to clipboard · ${email}`);
       } catch (err) {
-        showToast(`Direct email: ${email}`);
+        triggerToast(`Direct email: ${email}`);
       }
     });
   }
 }
 
 /**
- * Live Bengaluru IST Clock Formatter
- * Updates header location coordinates with dynamic live time
+ * Static Location Reference & Live Bengaluru (Asia/Kolkata) Clock
  */
 function initBengaluruClock() {
-  const badge = document.getElementById('header-location-badge');
-  if (!badge) return;
+  const locationBadge = document.getElementById('header-location-badge');
+  if (!locationBadge) return;
 
-  function updateClock() {
-    const now = new Date();
-    // Bengaluru is Asia/Kolkata (UTC + 5:30)
-    const options = {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true
-    };
-    const istTime = new Intl.DateTimeFormat('en-US', options).format(now);
-    
-    badge.innerHTML = `Bengaluru, IN · <span style="color: var(--white); font-weight: 500;">${istTime} IST</span><br /><span>12°58′ N · 77°35′ E</span>`;
+  function update() {
+    try {
+      const now = new Date();
+      const options = {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      };
+      const formatted = new Intl.DateTimeFormat('en-US', options).format(now);
+      locationBadge.innerHTML = `Bengaluru, IN · <span style="color: var(--white); font-weight: 600;">${formatted} IST</span><br /><span>Static Reference: 12°58′ N · 77°35′ E</span>`;
+    } catch (e) {
+      // Graceful fallback to static text if timezone calculation fails
+      locationBadge.innerHTML = `Bengaluru, IN<br /><span>Static Reference: 12°58′ N · 77°35′ E</span>`;
+    }
   }
 
-  updateClock();
-  setInterval(updateClock, 1000);
+  update();
+  setInterval(update, 1000);
 }
 
 /**
- * Subtle parallax / scroll elevation effects
+ * Scroll Elevation Effect for Floating Capsule Navigation
  */
 function initScrollEffects() {
   const floatingNav = document.querySelector('.floating-nav');
   if (!floatingNav) return;
 
-  let lastScrollY = window.scrollY;
   window.addEventListener('scroll', () => {
-    const currentY = window.scrollY;
-    if (currentY > 40) {
+    if (window.scrollY > 50) {
       floatingNav.style.boxShadow = '0 16px 40px rgba(0, 0, 0, 0.45)';
+      floatingNav.style.borderColor = 'rgba(255, 255, 255, 0.22)';
     } else {
-      floatingNav.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.35)';
+      floatingNav.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.38)';
+      floatingNav.style.borderColor = 'rgba(255, 255, 255, 0.16)';
     }
-    lastScrollY = currentY;
   }, { passive: true });
 }
