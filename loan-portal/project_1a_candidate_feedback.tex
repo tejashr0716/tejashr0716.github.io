@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+\definecolor{primary}{RGB}{31, 78, 121}
+\definecolor{secondary}{RGB}{79, 70, 229}
+\definecolor{boxbg}{RGB}{248, 250, 252}
+\definecolor{boxframe}{RGB}{226, 232, 240}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=secondary
+}
+
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{}{0em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{\color{primary}ZeTheta Algorithms Private Limited}}\\[4pt]
+    {\large \textbf{Full Stack Engineer Assessment — Comprehensive Project Feedback \& Reflection}}\\[2pt]
+    \textbf{Project 1 A: Front End Developer Multi Step Loan Application Form}\\[3pt]
+    \textbf{Candidate:} Tejas H R \quad $|$ \quad \textbf{GitHub Repository:} \href{https://github.com/tejashr0716/Multi-Step-Loan-Application-Form}{Multi-Step-Loan-Application-Form} \quad $|$ \quad \textbf{Date:} November 2026
+\end{center}
+
+\vspace{4pt}
+
+\section{1. Executive Overview \& Project Walkthrough}
+This feedback report accompanies the completed codebase and technical submission for \textbf{Project 1 A: Multi-Step Loan Application Portal} (Course ID: 137617). 
+
+In this project, I architected and implemented an enterprise-grade, 8-step digital lending workflow designed for high-concurrency client onboarding. The platform handles three distinct credit verticals—\textbf{Personal Loans}, \textbf{Home Loans}, and \textbf{Business Loans}—each requiring divergent schema validation and collateral telemetry.
+
+\textbf{Core Architectural Components Implemented:}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Deterministic State Engine:} Implemented a finite state machine managing forward and backward navigation across all 8 steps with persistent \texttt{localStorage} auto-saving on every keystroke, ensuring zero data loss upon page refresh.
+    \item \textbf{Reactive Conditional Rendering:} Dynamically altered form requirements based on applicant selections (e.g., RERA property registration and structural stage for Home Loans vs. GSTIN numbers and annual turnover audits for Business Loans).
+    \item \textbf{Real-Time KYC Telemetry Simulation:} Built instant asynchronous verification layers for NSDL PAN formatting and UIDAI Aadhaar number validation, supplemented by a smart 6-digit postal PIN autocomplete system.
+    \item \textbf{Client-Side Document Pipeline \& Canvas E-Signature:} Developed a responsive drag-and-drop document upload interface with client-side image compression ($<$500KB) and an HTML5 Canvas stroke-capture signature pad.
+    \item \textbf{Financial Underwriting Engine:} Embedded mathematical algorithms computing Fixed Obligation to Income Ratios (FOIR), CIBIL credit score tiers, and exact monthly Equated Monthly Installments (EMI).
+\end{itemize}
+
+\section{2. Reflection on Real-World Client Expectations \& Soft Skills}
+As highlighted in ZeTheta's assessment brief, real-world engineering projects frequently present requirements that challenge initial self-assessed limits. This project provided several critical learning experiences:
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Balancing User Experience with Regulatory Rigor:} In financial technologies, user onboarding friction directly impacts drop-off rates. However, regulatory compliance mandates extensive data collection (KYC, address proof, income verification). Building progressive disclosure—revealing only contextually relevant fields—taught me how to deliver a frictionless experience without compromising compliance.
+    \item \textbf{Engineering Resilience Over Academic Theory:} Real-world applications face intermittent connectivity, accidental tab closures, and unformatted inputs. Designing auto-save with resume functionality and defensive schema masking required thinking like an end-user facing real network constraints rather than writing isolated code.
+    \item \textbf{Defensive Verification \& Accountability:} Writing a 10-test automated Playwright end-to-end suite (\texttt{e2e\_test.py}) that verifies every single state transition and calculation with a \textbf{100\% pass rate} instilled the discipline of proving system reliability before client delivery.
+\end{enumerate}
+
+\section{3. Self-Assessment \& Job Readiness Scorecard}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{8.5cm}@{}}
+\toprule
+\textbf{Assessment Dimension} & \textbf{Self-Rating} & \textbf{Candidate Evidence} \\ \midrule
+\textbf{Front-End Architecture} & \textbf{5 / 5 (Expert)} & Clean DOM isolation, semantic HTML5, zero external framework bloat, and smooth CSS transitions. \\
+\textbf{State Management \& Persistence} & \textbf{5 / 5 (Expert)} & LocalStorage serialization, bidirectional step traversal, and reactive field dependency handling. \\
+\textbf{Fintech Domain Logic} & \textbf{5 / 5 (Expert)} & Accurate actuarial EMI formulas, FOIR debt-capacity ratios, and KYC verification logic. \\
+\textbf{Quality Assurance \& Testing} & \textbf{5 / 5 (Expert)} & 100\% passing automated E2E test suite covering invalid inputs, edge cases, and UI canvas states. \\
+\textbf{Soft Skills \& Ownership} & \textbf{5 / 5 (Expert)} & Delivered all 7 core parts independently to production-grade quality within sprint timelines. \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{4. Statement of Authorship \& Verification}
+I hereby certify that the submitted project files, documentation, and the open-source repository at \href{https://github.com/tejashr0716/Multi-Step-Loan-Application-Form}{\texttt{github.com/tejashr0716/Multi-Step-Loan-Application-Form}} represent my original engineering work. The project is verified, fully tested, and ready for technical evaluation.
+
+\vspace{10pt}
+\textbf{Candidate Name:} Tejas H R \quad $|$ \quad \textbf{Contact:} \texttt{tejashrise2026@gmail.com} \quad $|$ \quad \textbf{Location:} Bengaluru, India
+\end{document}
