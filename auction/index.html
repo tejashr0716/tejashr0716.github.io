@@ -905,6 +905,12 @@
         ws.close();
         ws = null;
       }
+      if (window.location.hostname.endsWith('github.io')) {
+        isConnectedToRealBackend = false;
+        const pill = document.getElementById('backend-status-pill');
+        if (pill) pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Standalone Showcase';
+        return;
+      }
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${protocol}//${window.location.host}/ws/auctions/${auctionId}`;
 

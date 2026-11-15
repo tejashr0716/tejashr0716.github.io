@@ -293,7 +293,9 @@ fixtureSend();
 (async function () {
   const origins = [];
   if (location.port === '8000') origins.push('');
-  origins.push('http://127.0.0.1:8000', 'http://localhost:8000');
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    origins.push('http://127.0.0.1:8000', 'http://localhost:8000');
+  }
   for (let i = 0; i < origins.length; i++) {
     try {
       const health = await fetch(origins[i] + '/health', { cache:'no-store' });

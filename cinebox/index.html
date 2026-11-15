@@ -6820,6 +6820,9 @@
     let liveWsReconnectTimer = null;
 
     function initLiveServerSync() {
+      if (window.location.hostname.endsWith('github.io')) {
+        return; // Client-side simulator active on GitHub Pages
+      }
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${protocol}//${window.location.host}/ws/live`;
 
