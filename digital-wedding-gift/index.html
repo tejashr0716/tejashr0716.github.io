@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf4eb">
+<title>Digital Wedding Gift · Wedding Registry Demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#registry"><span class="seal" aria-hidden="true">शु</span><span>Digital Wedding Gift<small>Wedding registry</small></span></a>
+  <nav aria-label="Demo views"><button class="navbtn active" data-view="registry">Registry</button><button class="navbtn" data-view="rsvp">RSVP</button><button class="navbtn" data-view="dashboard">Dashboard</button></nav>
+</header>
+<main>
+  <div class="notice"><span class="dot"></span> Interactive portfolio demo <span class="notice-extra">· Sample data stays in your browser. No real payments.</span></div>
+  <section id="registry" class="view">
+    <div class="hero">
+      <div class="botanical left" aria-hidden="true"></div><div class="botanical right" aria-hidden="true"></div>
+      <div class="hero-inner"><div class="eyebrow">A WEDDING CELEBRATION</div><div class="ornament">✦</div>
+      <h1>Priya <i>&amp;</i> Rohit</h1><p>Our wedding registry</p><div class="hero-line"></div>
+      <p class="intro">Celebrate our next chapter with a contribution toward the things we’ll share together.</p>
+      <div class="hero-actions"><button class="primary" id="browse">Explore gift funds</button><button class="secondary" data-view="rsvp">Respond to invitation</button></div></div>
+    </div>
+    <div class="section-head" id="funds"><div><div class="eyebrow">THE REGISTRY</div><h2>Gift funds</h2></div><span class="pill" id="fundCount"></span></div>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section id="rsvp" class="view panel" hidden>
+    <div class="eyebrow">WEDDING INVITATION</div><h2>Respond to the invitation</h2>
+    <p>Share your attendance and party size with the couple.</p>
+    <form id="rsvpForm">
+      <label>Guest name<input name="name" maxlength="70" required placeholder="Your name" autocomplete="off"></label>
+      <label>Will you attend?<select name="attending"><option value="yes">Yes, I’ll attend</option><option value="no">Unable to attend</option></select></label>
+      <label id="partyLabel">Party size<input name="party" type="number" min="1" max="10" value="1" required></label>
+      <button class="primary" type="submit">Save RSVP</button>
+    </form><p class="feedback" id="rsvpFeedback" role="status"></p>
+  </section>
+  <section id="dashboard" class="view" hidden>
+    <div class="section-head"><div><div class="eyebrow">COUPLE’S VIEW</div><h2>Registry dashboard</h2></div><button class="secondary" id="reset">Reset demo</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="panel"><h3>Gift ledger</h3><div id="ledger"></div></div>
+    <div class="panel"><h3>Guest responses</h3><div id="responses"></div></div>
+  </section>
+</main>
+<dialog id="giftDialog">
+  <form id="giftForm">
+    <div class="dialog-head"><div><div class="eyebrow">SAMPLE CONTRIBUTION</div><h2 id="giftTitle">Send a gift</h2></div><button type="button" class="close" id="closeGift" aria-label="Close">×</button></div>
+    <p>This is a simulated gift. No payment details are collected.</p>
+    <label>Your name<input name="name" required maxlength="70" placeholder="Guest name" autocomplete="off"></label>
+    <label>Amount in INR<input name="amount" required type="number" min="1" max="1000000" step="1" value="1000"></label>
+    <label>Message <span class="optional">(optional)</span><input name="message" maxlength="160" placeholder="Your wishes"></label>
+    <button class="primary" type="submit">Confirm sample gift</button>
+  </form>
+</dialog>
+<footer><span>Digital Wedding Gift · Portfolio showcase</span><a href="https://github.com/tejashr0716/digital-shagun-wedding-registry">Project source</a></footer>
+</body>
+</html>
