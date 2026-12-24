@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeTheta — Online Loan Application Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div style="padding:12px;background:#eaf2ff;color:#183c67;text-align:center">Browser demo. Use fictional details only. <a href="../" style="text-decoration:underline">Back to project demos</a></div>
+
+
+  <!-- ===== TOP UTILITY STRIP ===== -->
+  <div class="utility-strip">
+    <div class="utility-left">
+      <span>☎ Talk to Expert: <a href="tel:18002088877">1800-208-8877</a></span>
+      <span class="sep">|</span>
+      <span>📱 Get The App</span>
+    </div>
+    <div class="utility-right">
+      <span>🔒 100% Secure</span>
+      <span class="sep">|</span>
+      <span>⭐ 4.5/5 App Rating</span>
+    </div>
+  </div>
+
+  <!-- ===== MAIN HEADER ===== -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-inner container">
+      <a href="#" class="logo" onclick="goHome(event)">
+        <div class="logo-icon">Z</div>
+        <span class="logo-text">ZeTheta</span>
+      </a>
+      <nav class="main-nav">
+        <a href="#" class="nav-link">Loans ▾</a>
+        <a href="#" class="nav-link">Credit Cards ▾</a>
+        <a href="#emi-calculator" class="nav-link">EMI Calculator ▾</a>
+        <a href="#" class="nav-link">Credit Score ▾</a>
+        <a href="#" class="nav-link">Insurance ▾</a>
+      </nav>
+      <button class="btn-signin">Sign In</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#">Loans</a>
+      <a href="#emi-calculator">EMI Calculator</a>
+      <a href="#">Credit Cards</a>
+      <a href="#">Credit Score</a>
+      <a href="#">Insurance</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero-section" id="heroSection">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <h1 class="hero-headline">India's Most Trusted<br /><span class="highlight">Loan Comparison</span> Platform</h1>
+        <p class="hero-subline">Compare 30+ lenders for Personal, Home, Car &amp; Business Loans</p>
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <div class="badge-num">6 Crore+</div>
+            <div class="badge-label">Registered Users</div>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-badge">
+            <div class="badge-num">₹65,000 Cr+</div>
+            <div class="badge-label">Loans Disbursed</div>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-badge">
+            <div class="badge-num">30+</div>
+            <div class="badge-label">Lending Partners</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="promo-card">
+          <div class="promo-tag">🔥 Best Offer</div>
+          <h2 class="promo-title">Personal Loans<br />up to ₹50,00,000</h2>
+          <p class="promo-rate">Starting @ <strong>9.98%</strong> per annum</p>
+          <ul class="promo-features">
+            <li>✅ Instant Approval in 2 Minutes</li>
+            <li>✅ No Collateral Required</li>
+            <li>✅ Flexible Tenure up to 5 Years</li>
+          </ul>
+          <button class="btn-check-eligibility" onclick="openFunnel('Personal Loan')">Check Eligibility →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOAN TYPE GRID ===== -->
+  <section class="loan-grid-section" id="loanGridSection">
+    <div class="container">
+      <h2 class="section-title">Choose Your Loan Type</h2>
+      <p class="section-subtitle">Select a loan category to find your best-matched offers</p>
+      <div class="loan-grid">
+        <div class="loan-card" onclick="openFunnel('Personal Loan')">
+          <div class="loan-icon">💳</div>
+          <div class="loan-name">Personal Loan</div>
+          <div class="loan-badge badge-green">Highest Approval</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Home Loan')">
+          <div class="loan-icon">🏠</div>
+          <div class="loan-name">Home Loan</div>
+          <div class="loan-badge badge-blue">Lowest Rate</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Car Loan')">
+          <div class="loan-icon">🚗</div>
+          <div class="loan-name">Car Loan</div>
+          <div class="loan-badge badge-green">Quick Disbursal</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Business Loan')">
+          <div class="loan-icon">🏢</div>
+          <div class="loan-name">Business Loan</div>
+          <div class="loan-badge badge-orange">High Limit</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Education Loan')">
+          <div class="loan-icon">🎓</div>
+          <div class="loan-name">Education Loan</div>
+          <div class="loan-badge badge-blue">Low Rate</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Gold Loan')">
+          <div class="loan-icon">📿</div>
+          <div class="loan-name">Gold Loan</div>
+          <div class="loan-badge badge-green">Instant Cash</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Loan Against Property')">
+          <div class="loan-icon">🏗️</div>
+          <div class="loan-name">Loan Against Property</div>
+          <div class="loan-badge badge-blue">Max Tenure</div>
+        </div>
+        <div class="loan-card" onclick="openFunnel('Two Wheeler Loan')">
+          <div class="loan-icon">🛵</div>
+          <div class="loan-name">Two Wheeler Loan</div>
+          <div class="loan-badge badge-orange">Zero Down Pay</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APPLICATION FUNNEL OVERLAY ===== -->
+  <div class="funnel-overlay" id="funnelOverlay" onclick="closeFunnelOverlay(event)">
+    <div class="funnel-card" id="funnelCard">
+      <!-- Step 1: Entry Form -->
+      <div class="funnel-step active" id="step1">
+        <button class="funnel-close" onclick="closeFunnel()">✕</button>
+        <div class="funnel-step-indicator">
+          <span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span>
+        </div>
+        <h3 class="funnel-title" id="funnelLoanTitle">Personal Loan — Up to ₹50 Lakhs @ 9.98% p.a.</h3>
+        <div class="funnel-pills">
+          <span class="pill-green">✓ Compare Loan Options</span>
+          <span class="pill-beige">✓ ZeTheta Promise</span>
+        </div>
+        <div class="form-group">
+          <label for="userName">Full Name</label>
+          <input type="text" id="userName" autocomplete="name" required oninput="this.setCustomValidity('')" placeholder="Enter your name" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="userPhone">Mobile Number</label>
+          <div class="phone-input">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="userPhone" autocomplete="tel-national" inputmode="numeric" required oninput="this.setCustomValidity('')" placeholder="Enter Mobile Number" class="form-input phone-field" maxlength="10" />
+          </div>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="otpConsent" checked />
+          <label for="otpConsent">I agree to receive OTP on my mobile number</label>
+        </div>
+        <button class="btn-proceed" onclick="nextStep(1)">Proceed →</button>
+        <div class="funnel-rating">★★★★½ 4.5 | 6 Crore+ Users | 30+ Partners</div>
+      </div>
+
+      <!-- Step 2: Employment Type -->
+      <div class="funnel-step" id="step2">
+        <button class="funnel-close" onclick="closeFunnel()">✕</button>
+        <div class="funnel-step-indicator">
+          <span class="step-dot done"></span><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span>
+        </div>
+        <h3 class="funnel-title">What is your employment type?</h3>
+        <div class="option-grid">
+          <div class="option-card" onclick="selectOption(this, 'employment')">
+            <div class="option-icon">💼</div>
+            <div class="option-label">Salaried</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'employment')">
+            <div class="option-icon">🏢</div>
+            <div class="option-label">Self Employed</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'employment')">
+            <div class="option-icon">🏭</div>
+            <div class="option-label">Business Owner</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'employment')">
+            <div class="option-icon">👴</div>
+            <div class="option-label">Retired</div>
+          </div>
+        </div>
+        <button class="btn-proceed" onclick="nextStep(2)">Next →</button>
+      </div>
+
+      <!-- Step 3: Monthly Income -->
+      <div class="funnel-step" id="step3">
+        <button class="funnel-close" onclick="closeFunnel()">✕</button>
+        <div class="funnel-step-indicator">
+          <span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span>
+        </div>
+        <h3 class="funnel-title">What is your monthly take-home income?</h3>
+        <div class="slider-value" id="incomeDisplay">₹75,000</div>
+        <input type="range" class="styled-slider" id="incomeSlider" min="10000" max="500000" value="75000" step="1000" oninput="updateIncomeDisplay(this.value)" />
+        <div class="slider-minmax"><span>₹10,000</span><span>₹5,00,000</span></div>
+        <div class="quick-chips">
+          <button class="chip" onclick="setIncome(25000)">₹25k</button>
+          <button class="chip" onclick="setIncome(50000)">₹50k</button>
+          <button class="chip active" onclick="setIncome(75000)">₹75k</button>
+          <button class="chip" onclick="setIncome(100000)">₹1L</button>
+          <button class="chip" onclick="setIncome(200000)">₹2L+</button>
+        </div>
+        <button class="btn-proceed" onclick="nextStep(3)">Next →</button>
+      </div>
+
+      <!-- Step 4: Loan Amount -->
+      <div class="funnel-step" id="step4">
+        <button class="funnel-close" onclick="closeFunnel()">✕</button>
+        <div class="funnel-step-indicator">
+          <span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span>
+        </div>
+        <h3 class="funnel-title">How much loan do you need?</h3>
+        <div class="slider-value" id="loanAmtDisplay">₹5,00,000</div>
+        <input type="range" class="styled-slider" id="loanAmtSlider" min="50000" max="5000000" value="500000" step="10000" oninput="updateLoanAmtDisplay(this.value)" />
+        <div class="slider-minmax"><span>₹50,000</span><span>₹50,00,000</span></div>
+        <div class="quick-chips">
+          <button class="chip" onclick="setLoanAmt(100000)">₹1L</button>
+          <button class="chip" onclick="setLoanAmt(300000)">₹3L</button>
+          <button class="chip active" onclick="setLoanAmt(500000)">₹5L</button>
+          <button class="chip" onclick="setLoanAmt(1000000)">₹10L</button>
+          <button class="chip" onclick="setLoanAmt(2500000)">₹25L</button>
+          <button class="chip" onclick="setLoanAmt(5000000)">₹50L</button>
+        </div>
+        <button class="btn-proceed" onclick="nextStep(4)">Next →</button>
+      </div>
+
+      <!-- Step 5: Loan Purpose -->
+      <div class="funnel-step" id="step5">
+        <button class="funnel-close" onclick="closeFunnel()">✕</button>
+        <div class="funnel-step-indicator">
+          <span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot active"></span><span class="step-dot"></span>
+        </div>
+        <h3 class="funnel-title">What do you need the loan for?</h3>
+        <div class="purpose-grid">
+          <div class="option-card" onclick="selectOption(this, 'purpose')">
+            <div class="option-icon">🏥</div>
+            <div class="option-label">Medical Emergency</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'purpose')">
+            <div class="option-icon">🛠️</div>
+            <div class="option-label">Home Renovation</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'purpose')">
+            <div class="option-icon">✈️</div>
+            <div class="option-label">Travel</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'purpose')">
+            <div class="option-icon">💍</div>
+            <div class="option-label">Wedding</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'purpose')">
+            <div class="option-icon">📚</div>
+            <div class="option-label">Education</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'purpose')">
+            <div class="option-icon">💰</div>
+            <div class="option-label">Debt Consolidation</div>
+          </div>
+        </div>
+        <button class="btn-proceed" onclick="nextStep(5)">Next →</button>
+      </div>
+
+      <!-- Step 6: Matching Results -->
+      <div class="funnel-step results-step" id="step6">
+        <button class="funnel-close" onclick="closeFunnel()">✕</button>
+        <div class="funnel-step-indicator">
+          <span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot done"></span><span class="step-dot active"></span>
+        </div>
+        <div class="results-header">
+          <div class="results-emoji">🎉</div>
+          <h3 class="results-title">Great news! We found loan offers for you</h3>
+          <p class="results-sub">Based on your profile — select the best offer and apply instantly</p>
+        </div>
+        <div class="offers-table-wrap">
+          <table class="offers-table">
+            <thead>
+              <tr>
+                <th>Lender</th>
+                <th>Interest Rate</th>
+                <th>EMI / Month</th>
+                <th>Processing Fee</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="best-offer">
+                <td><span class="lender-logo hdfc">HDFC</span></td>
+                <td class="rate">10.50%</td>
+                <td class="emi">₹10,747</td>
+                <td>1.0%</td>
+                <td><button class="btn-apply" onclick="applyNow('HDFC Bank')">Apply Now</button></td>
+              </tr>
+              <tr>
+                <td><span class="lender-logo icici">ICICI</span></td>
+                <td class="rate">11.00%</td>
+                <td class="emi">₹10,870</td>
+                <td>1.5%</td>
+                <td><button class="btn-apply" onclick="applyNow('ICICI Bank')">Apply Now</button></td>
+              </tr>
+              <tr>
+                <td><span class="lender-logo axis">Axis</span></td>
+                <td class="rate">12.00%</td>
+                <td class="emi">₹11,122</td>
+                <td>1.5%</td>
+                <td><button class="btn-apply" onclick="applyNow('Axis Bank')">Apply Now</button></td>
+              </tr>
+              <tr>
+                <td><span class="lender-logo bajaj">Bajaj</span></td>
+                <td class="rate">13.00%</td>
+                <td class="emi">₹11,377</td>
+                <td>2.0%</td>
+                <td><button class="btn-apply" onclick="applyNow('Bajaj Finserv')">Apply Now</button></td>
+              </tr>
+              <tr>
+                <td><span class="lender-logo kotak">Kotak</span></td>
+                <td class="rate">10.75%</td>
+                <td class="emi">₹10,805</td>
+                <td>1.0%</td>
+                <td><button class="btn-apply" onclick="applyNow('Kotak Bank')">Apply Now</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-card">
+      <div class="modal-icon">✅</div>
+      <h3 class="modal-title">Application Submitted!</h3>
+      <p class="modal-body">You selected <strong id="appliedLender"></strong> in this demo. Your details stay in this browser session.</p>
+      <div class="modal-ref">Reference ID: <strong id="refId"></strong></div>
+      <button class="btn-proceed" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- ===== EMI CALCULATOR ===== -->
+  <section class="emi-section" id="emi-calculator">
+    <div class="container">
+      <h2 class="section-title">EMI Calculator</h2>
+      <p class="section-subtitle">Calculate your monthly EMI instantly — adjust sliders for real-time results</p>
+      <div class="emi-container">
+        <!-- Left Panel -->
+        <div class="emi-left">
+          <div class="bank-presets">
+            <span class="preset-label">Quick Fill:</span>
+            <button class="bank-chip" onclick="setBankRate('HDFC', 10.5)">HDFC</button>
+            <button class="bank-chip" onclick="setBankRate('ICICI', 11.0)">ICICI</button>
+            <button class="bank-chip" onclick="setBankRate('Axis', 12.0)">Axis</button>
+            <button class="bank-chip" onclick="setBankRate('Kotak', 10.75)">Kotak</button>
+            <button class="bank-chip" onclick="setBankRate('SBI', 10.3)">SBI</button>
+          </div>
+
+          <div class="emi-field">
+            <div class="emi-label-row">
+              <label>Loan Amount</label>
+              <input type="number" id="emiAmountInput" class="emi-num-input" value="500000" min="5000" max="10000000" oninput="syncEmiFromInput('amount')" />
+            </div>
+            <input type="range" class="styled-slider" id="emiAmountSlider" min="5000" max="10000000" value="500000" step="5000" oninput="syncEmiFromSlider('amount')" />
+            <div class="slider-minmax"><span>₹5K</span><span>₹1 Cr</span></div>
+            <div class="quick-chips">
+              <button class="chip" onclick="setEmiAmount(100000)">₹1L</button>
+              <button class="chip" onclick="setEmiAmount(300000)">₹3L</button>
+              <button class="chip active" onclick="setEmiAmount(500000)">₹5L</button>
+              <button class="chip" onclick="setEmiAmount(1000000)">₹10L</button>
+              <button class="chip" onclick="setEmiAmount(2000000)">₹20L</button>
+            </div>
+          </div>
+
+          <div class="emi-field">
+            <div class="emi-label-row">
+              <label>Interest Rate (% p.a.)</label>
+              <input type="number" id="emiRateInput" class="emi-num-input" value="10.5" min="8" max="30" step="0.1" oninput="syncEmiFromInput('rate')" />
+            </div>
+            <input type="range" class="styled-slider" id="emiRateSlider" min="8" max="30" value="10.5" step="0.1" oninput="syncEmiFromSlider('rate')" />
+            <div class="slider-minmax"><span>8%</span><span>30%</span></div>
+          </div>
+
+          <div class="emi-field">
+            <div class="emi-label-row">
+              <label>Tenure</label>
+              <div class="tenure-controls">
+                <input type="number" id="emiTenureInput" class="emi-num-input" value="5" min="1" max="84" oninput="syncEmiFromInput('tenure')" />
+                <div class="tenure-toggle">
+                  <button class="toggle-btn active" id="toggleYr" onclick="setTenureUnit('yr')">Yr</button>
+                  <button class="toggle-btn" id="toggleMo" onclick="setTenureUnit('mo')">Mo</button>
+                </div>
+              </div>
+            </div>
+            <input type="range" class="styled-slider" id="emiTenureSlider" min="1" max="7" value="5" step="1" oninput="syncEmiFromSlider('tenure')" />
+            <div class="slider-minmax"><span>1 Yr</span><span>7 Yr</span></div>
+          </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="emi-right">
+          <div class="emi-result-card">
+            <div class="emi-result-label">Your Monthly EMI</div>
+            <div class="emi-result-value" id="emiResult">₹10,747</div>
+            <div class="emi-breakdown">
+              <div class="breakdown-row">
+                <span class="breakdown-key">Principal Amount</span>
+                <span class="breakdown-val" id="brkPrincipal">₹5,00,000</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-key">Total Interest</span>
+                <span class="breakdown-val interest" id="brkInterest">₹1,44,840</span>
+              </div>
+              <div class="breakdown-row total-row">
+                <span class="breakdown-key">Total Payment</span>
+                <span class="breakdown-val" id="brkTotal">₹6,44,840</span>
+              </div>
+            </div>
+            <div class="split-bar-wrap">
+              <div class="split-bar">
+                <div class="split-principal" id="splitPrincipal"></div>
+                <div class="split-interest" id="splitInterest"></div>
+              </div>
+              <div class="split-labels">
+                <span class="split-label-p" id="splitPLabel">Principal 78%</span>
+                <span class="split-label-i" id="splitILabel">Interest 22%</span>
+              </div>
+            </div>
+            <button class="btn-proceed emi-apply-btn" onclick="openFunnel('Personal Loan')">Apply Now →</button>
+            <button class="amort-toggle" onclick="toggleAmort()">View Amortisation Schedule ▾</button>
+          </div>
+
+          <div class="amort-section" id="amortSection" style="display:none;">
+            <table class="amort-table" id="amortTable">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Opening Balance</th>
+                  <th>Principal</th>
+                  <th>Interest</th>
+                  <th>Closing Balance</th>
+                </tr>
+              </thead>
+              <tbody id="amortBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST SECTION ===== -->
+  <section class="trust-section">
+    <div class="container">
+      <h2 class="section-title">Trusted by Millions Across India</h2>
+      <div class="trust-stats">
+        <div class="stat-card">
+          <div class="stat-num">6 Crore+</div>
+          <div class="stat-label">Registered Users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">₹65,000 Cr+</div>
+          <div class="stat-label">Loans Disbursed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Lending Partners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4.5 ★</div>
+          <div class="stat-label">App Rating</div>
+        </div>
+      </div>
+      <div class="partners-row">
+        <span class="partner-logo p-hdfc">HDFC Bank</span>
+        <span class="partner-logo p-icici">ICICI Bank</span>
+        <span class="partner-logo p-axis">Axis Bank</span>
+        <span class="partner-logo p-sbi">SBI</span>
+        <span class="partner-logo p-bajaj">Bajaj Finserv</span>
+        <span class="partner-logo p-kotak">Kotak Bank</span>
+        <span class="partner-logo p-yes">Yes Bank</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">Z</div>
+          <span class="logo-text" style="color:#fff;">ZeTheta</span>
+        </div>
+        <p class="footer-tagline">India's Most Trusted Loan Comparison Platform</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Loans</h4>
+          <a href="#">Personal Loan</a>
+          <a href="#">Home Loan</a>
+          <a href="#">Car Loan</a>
+          <a href="#">Business Loan</a>
+          <a href="#">Education Loan</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <a href="#emi-calculator">EMI Calculator</a>
+          <a href="#">Credit Score</a>
+          <a href="#">Eligibility Check</a>
+          <a href="#">Loan Compare</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Disclaimer</a>
+          <a href="#">Grievance</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>ZeTheta © 2026 | All rights reserved. ZeTheta is a loan aggregator platform. Loan approval is subject to lender's discretion.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
